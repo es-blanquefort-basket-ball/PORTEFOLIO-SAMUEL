@@ -19,7 +19,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19p
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);font-weight:500}
 .dim{color:var(--ink-dim)}
-.edit{background:rgba(212,255,63,.09);border:1px dashed var(--acid-deep);border-radius:6px;padding:2px 8px;color:var(--acid);font-family:var(--mono);font-size:.78rem;font-weight:500}
+.soon{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--acid-deep);background:var(--bg-soft);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
 
 /* icons */
 .ico{width:20px;height:20px;flex:0 0 auto;stroke:var(--acid);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -106,6 +106,11 @@ strong{font-weight:600;color:var(--ink)}
 .shot img{width:100%;display:block}
 .shot figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-dim);padding:11px 16px;border-top:1px solid var(--line);text-transform:uppercase}
 .shots{display:grid;gap:18px;margin:26px 0}
+.shot-narrow{max-width:380px;margin-left:auto;margin-right:auto}
+.shot-mid{max-width:600px;margin-left:auto;margin-right:auto}
+.uni .shot{display:flex;flex-direction:column}
+.uni .shot img{height:300px;object-fit:cover;object-position:top}
+@media(max-width:680px){.uni .shot img{height:auto}}
 .shots-2{grid-template-columns:1fr 1fr}
 .shots .shot{margin:0}
 @media(max-width:680px){.shots-2{grid-template-columns:1fr}}
@@ -149,11 +154,25 @@ strong{font-weight:600;color:var(--ink)}
 
 .cv-line a{color:var(--acid-deep);text-decoration:none;border-bottom:1px solid var(--line)}
 .cv-line a:hover{border-bottom-color:var(--acid)}
+.proj-block a,.demo a{color:var(--acid-deep);text-decoration:none;border-bottom:1px solid var(--acid-deep);font-weight:600}
+.proj-block a:hover,.demo a:hover{color:var(--acid)}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.linkrow a{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;padding:8px 14px;border:1px solid var(--acid);border-radius:24px;color:var(--acid-deep);text-decoration:none;background:var(--bg-soft);font-weight:500;transition:all .2s}
+.linkrow a:hover{background:var(--acid);color:#fff}
 
 .demo{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--acid);background:var(--bg-soft);border-radius:10px;padding:18px 22px;margin:24px 0}
 .demo svg{width:22px;height:22px;flex:0 0 auto;stroke:var(--acid-deep);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .demo p{margin:0;font-size:.98rem;color:var(--ink)}
 .demo b{color:var(--acid-deep)}
+
+.iter{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0;align-items:start}
+@media(max-width:760px){.iter{grid-template-columns:1fr}}
+.iter .step{margin:0}
+.iter .vlabel{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+.iter .vtag{font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.08em;padding:2px 8px;border-radius:20px;background:var(--bg-soft);border:1px solid var(--line);color:var(--acid-deep)}
+.iter .shot{margin:0}
+.iternote{font-size:.95rem;color:var(--ink-dim)}
+.arrowrow{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--acid-deep);margin:6px 0 2px}
 
 /* thanks */
 .thanks p{max-width:64ch}
@@ -213,7 +232,7 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
       <div class="lockup">
         <figure class="brand"><span class="tile tile-esd"><img src="images/esd-logo.png" alt="ESD Bordeaux"></span><figcaption>Formation · ESD</figcaption></figure>
         <span class="cross">×</span>
-        <figure class="brand"><span class="tile tile-esb"><img src="images/esb-logo.png" alt="ES Blanquefort Basket-Ball"></span><figcaption>Alternance · ESB</figcaption></figure>
+        <figure class="brand"><span class="tile tile-esb"><img src="images/esb-logo.png" alt="ES Blanquefort Basket-Ball"></span><figcaption>Alternance · ES Blanquefort</figcaption></figure>
       </div>
     </div>
   </div>
@@ -258,9 +277,9 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
   <div class="wrap reveal">
     <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M12 21c4-4.5 6-7.7 6-11a6 6 0 1 0-12 0c0 3.3 2 6.5 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg> 03 · LE TERRAIN · ES BLANQUEFORT BASKET</span>
     <h2>ES Blanquefort<br>Basket-Ball</h2>
-    <p class="lead"><em>« De l'école de basket aux seniors, l'ESB fait vivre un basket convivial, formateur et ambitieux. Une place pour chaque joueur, à chaque âge, depuis plus de 50 ans. »</em></p>
-    <p>Club départemental implanté à Blanquefort (Gironde), structure associative à but non lucratif portée par des bénévoles passionnés. Depuis plus de 50 ans, l'ESB accueille tous les niveaux et tous les âges, de la première initiation aux équipes seniors en compétition.</p>
-    <p>Comme beaucoup de structures associatives, la communication digitale du club était peu structurée et son potentiel numérique largement sous-exploité. C'est dans ce contexte que j'ai rejoint l'ESB en <strong>janvier 2026</strong> avec une mission claire&nbsp;: <strong>structurer la présence digitale du club</strong>, avec une grande liberté d'action et des moyens limités.</p>
+    <p class="lead"><em>« De l'école de basket aux seniors, l'ES Blanquefort Basket-Ball fait vivre un basket convivial, formateur et ambitieux. Une place pour chaque joueur, à chaque âge, depuis plus de 50 ans. »</em></p>
+    <p>Club départemental implanté à Blanquefort (Gironde), structure associative à but non lucratif portée par des bénévoles passionnés. Depuis plus de 50 ans, le club accueille tous les niveaux et tous les âges, de la première initiation aux équipes seniors en compétition.</p>
+    <p>Comme beaucoup de structures associatives, la communication digitale du club était peu structurée et son potentiel numérique largement sous-exploité. C'est dans ce contexte que j'ai rejoint l'ES Blanquefort Basket-Ball en <strong>janvier 2026</strong> avec une mission claire&nbsp;: <strong>structurer la présence digitale du club</strong>, avec une grande liberté d'action et des moyens limités.</p>
 
     <div class="stats">
       <div class="stat"><div class="n">50+</div><div class="l">ans d'existence</div></div>
@@ -289,10 +308,25 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
       <figure class="shot"><img src="images/facebook.jpg" alt="Page Facebook ES Blanquefort BBall" loading="lazy" decoding="async"><figcaption>Facebook · page du club animée au quotidien</figcaption></figure>
       <figure class="shot"><img src="images/instagram.jpg" alt="Compte Instagram du club" loading="lazy" decoding="async"><figcaption>Instagram · ligne éditoriale &amp; communauté</figcaption></figure>
     </div>
-    <div class="shots shots-2">
-      <figure class="shot"><img src="images/affiche-match.jpg" alt="Affiche de match U9F créée pour le club" loading="lazy" decoding="async"><figcaption>Affiche de match · création maison (intégration sponsor)</figcaption></figure>
-      <figure class="shot"><img src="images/newsletter.jpg" alt="Newsletter du club ES Blanquefort" loading="lazy" decoding="async"><figcaption>Newsletter · tombola, partenaires &amp; vie du club</figcaption></figure>
+    <figure class="shot shot-narrow"><img src="images/affiche-match.jpg" alt="Affiche de match U9F créée pour le club" loading="lazy" decoding="async"><figcaption>Affiche de match · création maison (intégration sponsor)</figcaption></figure>
+
+    <h3>La newsletter, une itération assumée</h3>
+    <p>La newsletter résume bien ma façon de travailler&nbsp;: partir de l'existant, puis le faire évoluer, version après version. La première a été construite <strong>sur Canva, en binôme avec ma tutrice</strong>. Je l'ai ensuite <strong>refondue en HTML</strong> pour gagner en finesse et en autonomie d'édition, puis j'ai abouti à une <strong>version structurée par blocs</strong> (planning, QR code, annonces). J'en ai profité pour <strong>ajuster la charte couleur</strong>&nbsp;: le vert du club, hérité d'un logo dessiné il y a sept ou huit ans, n'avait jamais vraiment convaincu. En m'appuyant sur l'IA pour tester rapidement des variations, j'ai retrouvé <strong>un vert plus profond, fidèle aux maillots et à l'identité réelle du club</strong>.</p>
+    <div class="iter uni">
+      <figure class="step">
+        <div class="vlabel"><span class="vtag">V1</span> Canva · avec la tutrice</div>
+        <div class="shot"><img src="images/newsletter.jpg" alt="Newsletter version Canva" loading="lazy" decoding="async"><figcaption>Base Canva</figcaption></div>
+      </figure>
+      <figure class="step">
+        <div class="vlabel"><span class="vtag">V2</span> HTML · 1re refonte</div>
+        <div class="shot"><img src="images/newsletter-html.jpg" alt="Newsletter première version HTML" loading="lazy" decoding="async"><figcaption>Passage au HTML</figcaption></div>
+      </figure>
+      <figure class="step">
+        <div class="vlabel"><span class="vtag">V3</span> HTML · version aboutie</div>
+        <div class="shot"><img src="images/newsletter-juin.jpg" alt="Newsletter HTML aboutie, charte corrigée" loading="lazy" decoding="async"><figcaption>Structurée, charte corrigée</figcaption></div>
+      </figure>
     </div>
+    <p class="iternote">D'une version à l'autre&nbsp;: une mise en page plus structurée, un code maîtrisé de bout en bout, et une <strong>charte enfin alignée sur les vraies couleurs du club</strong>. Une progression discrète, mais révélatrice de ma façon de faire&nbsp;: partir de ce qui existe, et l'amener un cran plus loin à chaque itération.</p>
   </div>
 </section>
 
@@ -304,7 +338,7 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
 
     <!-- PROJET 01 : SITE -->
     <div class="project">
-      <div class="proj-head"><span class="pn">PROJET 01</span><h3 style="margin:0">Le site de l'ESB Basket</h3><span class="proj-status">Alternance · démo en ligne</span></div>
+      <div class="proj-head"><span class="pn">PROJET 01</span><h3 style="margin:0">Le site de l'ES Blanquefort Basket-Ball</h3><span class="proj-status">Alternance · démo en ligne</span></div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>Contexte</h4>
         <p>À mon arrivée, le club ne disposait d'aucun site opérationnel, un manque de visibilité considérable alors que la première recherche d'un parent, d'un sponsor ou d'un futur adhérent passe par internet. Mission&nbsp;: concevoir un site complet, moderne et responsive, capable de centraliser toutes les informations du club.</p></div>
       <figure class="shot"><img src="images/site-accueil.jpg" alt="Page d'accueil du site ES Blanquefort Basket" loading="lazy" decoding="async"><figcaption>Page d'accueil · site ES Blanquefort Basket-Ball</figcaption></figure>
@@ -317,16 +351,15 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
         <p>Mettre un site en ligne ne suffit pas&nbsp;: il faut le rendre trouvable. J'ai abordé le référencement comme un système à plusieurs couches, de la base technique jusqu'à la visibilité dans les réponses des IA génératives.</p>
         <div class="layers">
           <div class="layer"><span class="badge done">Fait</span><h5>SEO on-page &amp; technique</h5><ul><li>Balises title &amp; méta-descriptions par page</li><li>Structure des titres (H1, Hn), attributs alt des images</li><li>Vitesse de chargement et version mobile (responsive)</li></ul></div>
-          <div class="layer"><span class="badge done">Fait</span><h5>SEO local</h5><ul><li>Mots-clés géolocalisés («&nbsp;basket Blanquefort&nbsp;», «&nbsp;club basketball Gironde&nbsp;»)</li><li>Cohérence des informations du club (nom, adresse, contact)</li><li>Ancrage territorial adapté à la zone de chalandise</li></ul></div>
+          <div class="layer"><span class="badge done">Fait</span><h5>SEO local</h5><ul><li>Mots-clés géolocalisés («&nbsp;basket Blanquefort&nbsp;», «&nbsp;club basketball Gironde&nbsp;»)</li><li>Cohérence des informations du club (nom, adresse, contact)</li><li><strong>Fiche Google Business</strong> prévue au lancement (mi-juin) pour capter les familles en recherche d'inscription pour la rentrée</li></ul></div>
           <div class="layer"><span class="badge prog">En place</span><h5>Pilotage&nbsp;: Google Search Console</h5><ul><li>Soumission du sitemap et suivi de l'indexation</li><li>Lecture des requêtes, impressions, CTR et position moyenne</li><li>Boucle d'amélioration continue à partir des données réelles</li></ul></div>
           <div class="layer"><span class="badge next">Prochaine couche</span><h5>GEO&nbsp;: Generative Engine Optimization</h5><ul><li>Contenu structuré «&nbsp;question / réponse&nbsp;» et données structurées (JSON-LD)</li><li>Entité «&nbsp;club&nbsp;» claire et faits vérifiables, citables par l'IA</li><li>Objectif&nbsp;: apparaître dans ChatGPT, Perplexity, Gemini et Google AI Overviews</li></ul></div>
         </div>
         <p>C'est précisément cette dernière couche, le <strong>GEO</strong>, qui relie ce projet à mon cap Data &amp; IA&nbsp;: le référencement ne se joue plus seulement sur Google, mais sur la capacité d'un site à être lu, compris et cité par les intelligences artificielles.</p>
-        <p class="dim"><span class="edit">[NOTE LAURENCE : confirmer le statut réel. Google Search Console déjà connectée (propriété vérifiée + sitemap soumis) ? Google Business Profile du club créé ? Si GSC n'est pas encore branchée, on bascule son badge en « Prochaine étape ». Le GEO est volontairement présenté comme vision / prochaine couche, pas comme un résultat acquis : c'est défendable et valorisant à l'oral.]</span></p>
-      </div>
+              </div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3.2" height="6"/><rect x="11.4" y="7" width="3.2" height="10"/><rect x="16.8" y="13" width="3.2" height="4"/></svg>Le rendu</h4>
-        <p>Site en phase de finalisation pour un lancement avant la saison 2026-2027. Il comprend l'ensemble des pages prévues, une boutique en ligne et une optimisation SEO initiale. Pour la première fois de son histoire, l'ESB disposera d'une vitrine digitale professionnelle, accessible à tous et gérable en autonomie.</p>
-        <div class="demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg><p><b>Statut&nbsp;: version démo.</b> Le site est actuellement hébergé en démonstration sur GitHub, avec des contenus réels mais une <b>mise en production prévue début juin</b> (hébergement Hostinger, nom de domaine et activation de la boutique en ligne). Cette version démo permet déjà de naviguer dans l'arborescence complète et de juger le design&nbsp;; certaines briques (boutique, derniers contenus) seront ajoutées au déploiement final. <span class="edit">[F2 : coller l'URL de la démo GitHub du site]</span></p></div></div>
+        <p>Site en phase de finalisation pour un lancement avant la saison 2026-2027. Il comprend l'ensemble des pages prévues, une boutique en ligne et une optimisation SEO initiale. Pour la première fois de son histoire, le club disposera d'une vitrine digitale professionnelle, accessible à tous et gérable en autonomie.</p>
+        <div class="demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg><p><b>Statut&nbsp;: version démo.</b> Le site est actuellement hébergé en démonstration sur GitHub, avec des contenus réels mais une <b>mise en production prévue mi-juin</b> (hébergement Hostinger, nom de domaine et activation de la boutique en ligne). Cette version démo permet déjà de naviguer dans l'arborescence complète et de juger le design&nbsp;; certaines briques (boutique, derniers contenus) seront ajoutées au déploiement final. Le lancement s'accompagnera de la création d'une <strong>fiche Google Business</strong>, pour que les familles qui cherchent un club pour la rentrée trouvent l'ES Blanquefort Basket-Ball en tête des résultats locaux. <strong>Démo en ligne&nbsp;:</strong> <a href="https://es-blanquefort-basket-ball.github.io/site-web/" target="_blank" rel="noopener">voir le site</a>.</p></div></div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>Auto-critique</h4>
         <p>J'aurais dû figer une charte graphique stricte plus tôt et multiplier les validations intermédiaires avec les dirigeants pour éviter les ajustements tardifs. Gérer les allers-retours avec des parties prenantes bénévoles est une compétence à part entière, apprise sur le tas. Mais ce projet a surtout confirmé une conviction&nbsp;: <em>l'IA change la donne du métier, et je veux la maîtriser plutôt que la subir</em>, c'est précisément ce qui m'oriente vers un Mastère Data &amp; IA.</p></div>
     </div>
@@ -338,14 +371,14 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
         <p>Les cotisations ne suffisent pas à couvrir les dépenses du club (gymnase, équipements, déplacements, arbitrage). Le sponsoring local est un levier essentiel. Mission&nbsp;: identifier, prospecter et convaincre des partenaires locaux, avec un objectif chiffré, décrocher au minimum 3 sponsors pour la saison à venir.</p></div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Mon rôle</h4>
         <p>Définition de la cible (commerces de proximité de Blanquefort et alentours), construction de l'approche de prospection, <strong>prospection LinkedIn</strong> (messages personnalisés aux dirigeants, relances) et <strong>démarchage terrain</strong> appuyé par l'offre de partenariat formalisée par le club. C'est moi qui porte l'action commerciale&nbsp;: prise de contact, présentation orale des formules, gestion des objections et suivi des prospects.</p></div>
-      <div class="shots shots-2">
-        <figure class="shot"><img src="images/offres-partenaires.jpg" alt="Offres partenaires du club" loading="lazy" decoding="async"><figcaption>Les offres partenaires présentées en rendez-vous</figcaption></figure>
+      <div class="shots shots-2 uni">
         <figure class="shot"><img src="images/linkedin.jpg" alt="Profil LinkedIn de Samuel Borras" loading="lazy" decoding="async"><figcaption>LinkedIn · canal de prospection des décideurs</figcaption></figure>
+        <figure class="shot"><img src="images/partenaires-dossier.jpg" alt="Dossier partenaires en ligne du club" loading="lazy" decoding="async"><figcaption>Le dossier partenaires en ligne · <a href="https://es-blanquefort-basket-ball.github.io/partenariat-club/#accueil" target="_blank" rel="noopener">voir le dossier</a></figcaption></figure>
       </div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.7 7.2 10.5 16M17.3 7.2 13.5 16"/></svg>Choix stratégiques</h4>
         <p>Cibler les petits commerces de proximité plutôt que de grandes entreprises&nbsp;: mêmes valeurs d'ancrage local, proposition de valeur naturellement alignée. Combinaison LinkedIn (toucher les décideurs) + terrain (créer le lien humain). Plusieurs niveaux de partenariat pour s'adapter à toutes les capacités financières.</p></div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3.2" height="6"/><rect x="11.4" y="7" width="3.2" height="10"/><rect x="16.8" y="13" width="3.2" height="4"/></svg>Le rendu attendu</h4>
-        <p>Campagne en cours jusqu'en juin 2026, avec plusieurs contacts avancés dans le pipeline. Au-delà du chiffre, ce projet livre au club un dispositif réutilisable (offre formalisée, liste de prospects qualifiés, suivi des contacts) et initie une dynamique nouvelle&nbsp;: se tourner vers l'extérieur et construire des relations durables avec l'écosystème local.</p></div>
+        <p>Campagne en cours jusqu'en juin 2026, avec plusieurs contacts avancés dans le pipeline. Au-delà du chiffre, ce projet livre au club un dispositif réutilisable (offre formalisée, dossier partenaires en ligne, liste de prospects qualifiés, suivi des contacts) et initie une dynamique nouvelle&nbsp;: se tourner vers l'extérieur et construire des relations durables avec l'écosystème local. Un argument de poids dans l'approche&nbsp;: l'ES Blanquefort Basket-Ball est une <strong>école de basket labellisée Or par le Comité de Gironde</strong>, gage de sérieux auprès des partenaires.</p></div>
       <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>Auto-critique</h4>
         <p>Le projet le plus exigeant humainement&nbsp;: aller demander un partenariat financier, c'est sortir de sa zone de confort quand on est plus à l'aise dans la stratégie que dans la vente directe. Avec le recul, j'aurais lancé la démarche plus tôt dans la saison&nbsp;: une partie des décideurs ont déjà arbitré leur budget annuel quand on les sollicite au printemps. Mais c'est une vraie compétence acquise&nbsp;: vendre une idée, créer la confiance vite, encaisser les refus sans se décourager.</p></div>
     </div>
@@ -389,7 +422,7 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
     <p class="lead">Au fil de l'année, un constat s'est imposé&nbsp;: le site répond à la vitrine, mais pas à la vie quotidienne du club. C'est de ce manque, et des retours des licenciés, qu'est née l'idée d'une application dédiée.</p>
 
     <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>D'où vient le projet</h4>
-      <p>Le club utilisait <strong>Sporizy</strong>, une application tierce dont l'usage ne donnait pas satisfaction&nbsp;: trop rigide, mal adaptée aux besoins réels des licenciés et des coachs. Plutôt que de subir un outil, l'ESB a fait le choix de <strong>construire le sien</strong>, pensé pour compléter le site sans l'alourdir&nbsp;: le site reste la vitrine publique et légère, l'appli devient l'outil interne du quotidien.</p>
+      <p>Le club utilisait <strong>SportEasy</strong>, une application tierce dont l'usage ne donnait pas satisfaction&nbsp;: trop rigide, mal adaptée aux besoins réels des licenciés et des coachs. Plutôt que de subir un outil, le club a fait le choix de <strong>construire le sien</strong>, pensé pour compléter le site sans l'alourdir&nbsp;: le site reste la vitrine publique et légère, l'appli devient l'outil interne du quotidien.</p>
     </div>
     <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M8 13h8M8 15.5h5"/></svg>Ce qu'elle centralise</h4>
       <p>Convocations, présences, programme du week-end, photos, newsletter, gestion des <strong>essais et des réinscriptions</strong>, et la <strong>visibilité des sponsors et le dossier partenaires</strong>. L'appli s'organise en espaces distincts selon les profils&nbsp;: licenciés, coachs, direction technique, bureau, communication et partenaires.</p>
@@ -397,12 +430,24 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
     <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Mon implication</h4>
       <p>Ce projet est <strong>piloté par le Comité Directeur</strong>, qui en assure la conception et le développement. Je m'y implique sur la phase de <strong>bêta-test</strong>&nbsp;: collecte et synthèse des retours des licenciés, test des parcours utilisateurs, et surtout le <strong>lien avec l'espace partenaires</strong>, dans le prolongement direct de ma mission sponsoring. C'est précisément là que je veux <strong>continuer à m'engager à la rentrée</strong>.</p>
     </div>
-    <div class="demo"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><p><b>Statut&nbsp;: bêta-test en cours.</b> L'appli est en phase de test sur des <b>données fictives</b>, hébergée en démonstration sur GitHub comme le site. Elle est réservée aux licenciés&nbsp;; elle est donc illustrée ici par des captures d'écran plutôt que par un lien public.</p></div>
-    <div class="ph"><b>CAPTURES À INSÉRER : appli club (bêta)</b>2 à 3 vues : accueil, gestion des essais / réinscriptions, espace partenaires.</div>
-    <p class="dim"><span class="edit">[F2 : captures de l'appli (données fictives) fournies par Laurence. Ne pas mettre de lien vers l'appli licenciés.]</span></p>
+    <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7.6 7.4 11 15.8M16.4 7.4 13 15.8M8 6h8"/></svg>Un écosystème cohérent, pas trois outils isolés</h4>
+      <p>La logique d'ensemble est claire&nbsp;: <strong>un seul nom de domaine</strong> (<em>es-blanquefort-basketball.fr</em>), hébergé sur Hostinger, et plusieurs outils qui s'imbriquent sous forme de <strong>sous-domaines</strong>. Le site reste la vitrine publique&nbsp;; l'appli, sur son propre sous-domaine, devient l'outil interne du quotidien&nbsp;; et la <strong>newsletter trouve sa place partout</strong>&nbsp;: archivée sur le site, diffusée dans l'appli, accessible d'un même endroit.</p>
+      <p>Cette architecture en sous-domaines garantit une <strong>cohésion de marque</strong> (même domaine, même identité visuelle, mêmes couleurs) tout en gardant chaque outil léger et autonome. Le visiteur, le licencié ou le partenaire navigue dans un <strong>univers unifié</strong>, sans jamais avoir l'impression de changer de service. C'est exactement la façon dont je conçois le digital&nbsp;: non pas une accumulation d'outils, mais un <strong>système qui se tient.</strong></p>
+    </div>
+    <div class="demo"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><p><b>Statut&nbsp;: bêta-test en cours.</b> L'interface de mai-juin sert à <b>valider les flux</b> (essais, réinscriptions, parcours utilisateurs) et tourne sur les <b>vraies données des licenciés</b>&nbsp;: elle est donc illustrée par des captures des différents portails, sans lien public. L'<b>interface définitive, prévue pour septembre</b>, sera elle accessible publiquement. La <b>maquette de fin de saison</b>, sur données fictives, est déjà navigable&nbsp;:</p></div>
+    <div class="linkrow"><a href="https://es-blanquefort-basket-ball.github.io/appli-club-demo/" target="_blank" rel="noopener">Maquette appli</a><a href="https://es-blanquefort-basket-ball.github.io/essais-2026-2027/" target="_blank" rel="noopener">Module essais</a><a href="https://es-blanquefort-basket-ball.github.io/reinscription-2026-2027/" target="_blank" rel="noopener">Module réinscription</a><a href="https://es-blanquefort-basket-ball.github.io/partenariat-club/#accueil" target="_blank" rel="noopener">Dossier partenaires</a></div>
+    <figure class="shot shot-mid"><img src="images/appli-maquette.jpg" alt="Vue d'ensemble de l'appli club, six espaces" loading="lazy" decoding="async"><figcaption>La vue qui prendra vie · six espaces + sponsors visibles partout · <a href="https://es-blanquefort-basket-ball.github.io/appli-club-demo/" target="_blank" rel="noopener">visiter la maquette</a></figcaption></figure>
+    <div class="shots shots-2 uni">
+      <figure class="shot"><img src="images/appli-accueil.jpg" alt="Accueil de l'appli club : trois interfaces" loading="lazy" decoding="async"><figcaption>Club Digital · accès aux interfaces</figcaption></figure>
+      <figure class="shot"><img src="images/appli-licencie.jpg" alt="Espace licencié de l'appli" loading="lazy" decoding="async"><figcaption>Espace licencié · calendrier, présences, infos</figcaption></figure>
+    </div>
+    <div class="shots shots-2 uni">
+      <figure class="shot"><img src="images/appli-essais.jpg" alt="Module essais de l'appli" loading="lazy" decoding="async"><figcaption>Essais · créneaux par catégorie</figcaption></figure>
+      <figure class="shot"><img src="images/appli-reinscription.jpg" alt="Module réinscription de l'appli" loading="lazy" decoding="async"><figcaption>Réinscriptions · saison 2026-2027</figcaption></figure>
+    </div>
 
     <div class="pull">Le concentré de tout ce que l'année m'a appris&nbsp;: <em>ce qui manquait au site, ce que disaient les licenciés, et ce que l'IA permet aujourd'hui de construire vite.</em></div>
-    <p>C'est ce qui relie tout&nbsp;: la technique (mon background NSI), le terrain (mon alternance), la relation sponsors (ma prospection) et la donnée (mon cap Mastère). Une fin d'alternance qui ne se referme pas&nbsp;: elle ouvre, naturellement, sur le projet suivant. <span class="edit">[NOTE LAURENCE : c'est LE sujet « Vision/Projection » du Grand Oral de septembre. D'ici là, Samuel doit avoir réellement mis les mains dans la bêta pour en parler avec précision face au jury.]</span></p>
+    <p>C'est ce qui relie tout&nbsp;: la technique (mon background NSI), le terrain (mon alternance), la relation sponsors (ma prospection) et la donnée (mon cap Mastère). Une fin d'alternance qui ne se referme pas&nbsp;: elle ouvre, naturellement, sur le projet suivant.</p>
   </div>
 </section>
 
@@ -447,7 +492,7 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
         <div class="cv-line"><span class="k">Bac général · spécialité NSI</span><span class="v">2022</span></div>
 
         <h4 style="margin-top:36px">Expérience</h4>
-        <div class="cv-line"><span class="k">Alternant Communication digitale · ESB Basket</span><span class="v">janv. 2026-auj.</span></div>
+        <div class="cv-line"><span class="k">Alternant Com' digitale · ES Blanquefort Basket-Ball</span><span class="v">janv. 2026-auj.</span></div>
 
         <h4 style="margin-top:36px">Contact</h4>
         <div class="cv-line"><span class="k">Email</span><span class="v" style="white-space:normal"><a href="mailto:samuelborras7@gmail.com">samuelborras7@gmail.com</a></span></div>
@@ -455,10 +500,8 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
         <div class="cv-line"><span class="k">Localisation</span><span class="v">Blanquefort (33)</span></div>
 
         <h4 style="margin-top:36px">Liens &amp; ressources</h4>
-        <div class="cv-line"><span class="k">Site du club · démo GitHub</span><span class="v"><span class="edit">[F2 : url]</span></span></div>
-        <div class="cv-line"><span class="k">Site en production (Hostinger)</span><span class="v">début juin 2026</span></div>
-        <div class="cv-line"><span class="k">Fiche Google Business du club</span><span class="v"><span class="edit">[à venir]</span></span></div>
-        <div class="cv-line"><span class="k">Appli club (bêta, licenciés)</span><span class="v">captures dispo.</span></div>
+        <div class="cv-line"><span class="k">Site du club · démo</span><span class="v"><a href="https://es-blanquefort-basket-ball.github.io/site-web/" target="_blank" rel="noopener">voir</a></span></div>
+        <div class="cv-line"><span class="k">Appli club · maquette démo</span><span class="v"><a href="https://es-blanquefort-basket-ball.github.io/appli-club-demo/" target="_blank" rel="noopener">voir</a></span></div>
       </div>
 
       <div class="cv-block">
@@ -494,7 +537,7 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
     <div class="who">Audrey, ma tutrice</div>
     <p>Merci de m'avoir accompagné toute l'année avec bienveillance et disponibilité, et de m'avoir laissé prendre des initiatives, construire à ma manière et apprendre de mes erreurs. Cette liberté d'action et cette responsabilité sont les meilleures choses qu'on puisse offrir à un alternant.</p>
 
-    <div class="who">Le Comité Directeur de l'ESB</div>
+    <div class="who">Le Comité Directeur de l'ES Blanquefort Basket-Ball</div>
     <p>Merci pour la confiance accordée dès le premier jour. Confier l'ensemble de la communication digitale d'un club à un alternant, c'est un pari, et il a été fait sans hésiter. Cette responsabilité m'a poussé à me dépasser et à livrer un travail dont je suis fier.</p>
 
     <div class="who">L'équipe pédagogique de l'ESD</div>
