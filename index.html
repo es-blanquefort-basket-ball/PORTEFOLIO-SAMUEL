@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Borras · Portfolio Bachelor 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--bg-soft:#EFFAF8;--ink:#13302E;--ink-dim:#5C726F;--line:#D6E8E5;
+  --acid:#15BEB4;--acid-deep:#0C8A82;--navy:#0E2826;--warm:#13302E;
+  --display:'Bricolage Grotesque',sans-serif;--body:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',monospace;--maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);font-weight:500}
+.dim{color:var(--ink-dim)}
+.edit{background:rgba(212,255,63,.09);border:1px dashed var(--acid-deep);border-radius:6px;padding:2px 8px;color:var(--acid);font-family:var(--mono);font-size:.78rem;font-weight:500}
+
+/* icons */
+.ico{width:20px;height:20px;flex:0 0 auto;stroke:var(--acid);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sico{width:15px;height:15px;flex:0 0 auto;stroke:var(--acid);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .logo{font-family:var(--mono);font-weight:700;letter-spacing:.04em;font-size:.85rem;color:var(--navy)}
+nav .logo b{color:var(--acid)}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{color:var(--ink-dim);text-decoration:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--acid)}
+@media(max-width:880px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:80px;background:linear-gradient(160deg,#EAFBF9 0%,#FFFFFF 60%)}
+.hero-grid{position:absolute;inset:0;z-index:0;opacity:.7;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 30% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-layout{display:flex;align-items:center;gap:50px;justify-content:space-between}
+.hero-text{flex:1;min-width:0}
+.hero .tag{margin-bottom:28px}
+.hero h1{font-family:var(--display);font-weight:700;line-height:.92;letter-spacing:-.03em;color:var(--navy);font-size:clamp(3rem,9vw,7.2rem)}
+.hero h1 .pivot{color:var(--acid);font-style:normal}
+.hero .sub{font-family:var(--body);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--ink-dim);max-width:640px;margin-top:30px;line-height:1.45}
+.hero .meta{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap}
+.hero .meta div{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--navy)}
+.hero .meta div span{display:block;color:var(--ink-dim);margin-bottom:5px;font-size:.62rem;text-transform:uppercase;letter-spacing:.14em}
+.lockup{flex:0 0 auto;display:flex;align-items:flex-start;gap:16px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0}
+.brand figcaption{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.tile{width:158px;height:158px;border-radius:26px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 22px 50px -26px rgba(12,138,130,.55),inset 0 0 0 1px rgba(14,40,38,.06)}
+.tile img{display:block}
+.tile-esd img{width:100%;height:100%;object-fit:cover}
+.tile-esb{background:linear-gradient(160deg,#1e7d34,#0b5121);padding:14px}
+.tile-esb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
+.cross{font-family:var(--display);font-weight:300;font-size:1.9rem;color:var(--ink-dim);margin-top:62px}
+@media(max-width:880px){.hero-layout{flex-direction:column;align-items:flex-start}.lockup{margin-top:8px}.tile{width:120px;height:120px;border-radius:20px}.cross{margin-top:46px}}
+.ph{border:1px dashed var(--acid-deep);border-radius:10px;background:var(--bg-soft);padding:26px;text-align:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;color:var(--ink-dim);margin:22px 0}
+.ph b{display:block;color:var(--acid-deep);margin-bottom:6px;font-size:.82rem}
+.scroll-hint{position:absolute;bottom:34px;left:32px;font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;color:var(--ink-dim);text-transform:uppercase;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* sections */
+section{padding:120px 0;border-top:1px solid var(--line);position:relative}
+.sec-num{font-family:var(--mono);font-size:.72rem;color:var(--acid);letter-spacing:.2em;display:flex;align-items:center;gap:9px;margin-bottom:18px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:-.02em;margin-bottom:40px;color:var(--navy)}
+h3{font-family:var(--display);font-weight:600;font-size:1.55rem;letter-spacing:-.01em;margin:38px 0 14px;color:var(--navy)}
+h4{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acid);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+p{margin-bottom:18px;max-width:70ch}
+p.lead{font-size:1.28rem;line-height:1.6;color:var(--ink);max-width:64ch}
+em{color:var(--acid-deep);font-style:italic}
+strong{font-weight:600;color:var(--ink)}
+.intro-card{background:var(--bg-soft);border:1px solid var(--line);border-left:3px solid var(--acid);border-radius:10px;padding:26px 30px;margin-bottom:38px}
+.intro-card p{margin:0;font-size:1.12rem;color:var(--ink)}
+.pull{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.3;color:var(--navy);border-left:3px solid var(--acid);padding:6px 0 6px 22px;margin:34px 0;max-width:60ch}
+.pull em{color:var(--acid-deep)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:44px 0}
+.stat{background:var(--bg);padding:30px 24px}
+.stat .n{font-family:var(--display);font-weight:700;font-size:2.5rem;color:var(--acid);line-height:1}
+.stat .l{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin-top:10px}
+
+/* timeline */
+.timeline{position:relative;margin-top:50px;padding-left:4px}
+.tl-item{position:relative;padding:0 0 44px 38px;border-left:1px solid var(--line)}
+.tl-item::before{content:"";position:absolute;left:-6px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 4px var(--bg)}
+.tl-item:last-child{border-left-color:transparent}
+.tl-item .yr{font-family:var(--mono);font-size:.74rem;color:var(--acid);letter-spacing:.1em}
+.tl-item .ti{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:4px 0 6px;color:var(--navy)}
+.tl-item .de{color:var(--ink-dim);font-size:1rem;max-width:60ch}
+
+/* missions */
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.mission{background:var(--bg);padding:32px 30px}
+.mission .ic{display:block;margin-bottom:14px}
+.mission .ic svg{width:30px;height:30px;stroke:var(--acid);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mission h3{font-size:1.2rem;margin:0 0 10px}
+.mission p{font-size:.98rem;color:var(--ink-dim);margin:0}
+@media(max-width:680px){.missions{grid-template-columns:1fr}}
+
+/* figures */
+.shot{margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-soft);box-shadow:0 18px 40px -28px rgba(14,40,38,.55)}
+.shot img{width:100%;display:block}
+.shot figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-dim);padding:11px 16px;border-top:1px solid var(--line);text-transform:uppercase}
+.shots{display:grid;gap:18px;margin:26px 0}
+.shots-2{grid-template-columns:1fr 1fr}
+.shots .shot{margin:0}
+@media(max-width:680px){.shots-2{grid-template-columns:1fr}}
+.feature{display:grid;grid-template-columns:0.85fr 1.15fr;gap:26px;align-items:start;margin:26px 0}
+.feature .shot{margin:0}
+@media(max-width:760px){.feature{grid-template-columns:1fr}}
+
+/* project */
+.project{margin-top:30px}
+.proj-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.proj-head .pn{font-family:var(--mono);color:var(--acid);font-size:.8rem;letter-spacing:.12em}
+.proj-status{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border:1px solid var(--acid);border-radius:20px;color:var(--acid-deep);background:var(--bg-soft)}
+.proj-block{border-left:2px solid var(--line);padding-left:26px;margin:22px 0}
+.proj-block h4{margin-top:0}
+
+/* cv */
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px}
+@media(max-width:680px){.cv{grid-template-columns:1fr}}
+.cv-block h4{margin-top:0}
+.cv-line{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cv-line .k{color:var(--ink)}
+.cv-line .v{color:var(--ink-dim);font-family:var(--mono);font-size:.78rem;text-align:right;white-space:nowrap}
+.skillbar{margin:14px 0}
+.skillbar .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;margin-bottom:6px;color:var(--navy)}
+.skillbar .top .pct{color:var(--acid)}
+.skillbar .track{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.skillbar .fill{height:100%;background:var(--acid);border-radius:3px}
+
+/* seo layers */
+.seo{margin:26px 0}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:680px){.layers{grid-template-columns:1fr}}
+.layer{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:var(--bg)}
+.layer h5{font-family:var(--display);font-weight:600;font-size:1.08rem;color:var(--navy);margin:10px 0 8px}
+.layer ul{margin:0;padding-left:18px;color:var(--ink-dim);font-size:.95rem}
+.layer li{margin-bottom:4px}
+.badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;font-weight:500;display:inline-block}
+.badge.done{background:rgba(21,190,180,.14);color:var(--acid-deep);border:1px solid var(--acid)}
+.badge.prog{background:rgba(14,40,38,.06);color:var(--navy);border:1px solid var(--ink-dim)}
+.badge.next{background:transparent;color:var(--acid-deep);border:1px dashed var(--acid-deep)}
+
+.cv-line a{color:var(--acid-deep);text-decoration:none;border-bottom:1px solid var(--line)}
+.cv-line a:hover{border-bottom-color:var(--acid)}
+
+.demo{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--acid);background:var(--bg-soft);border-radius:10px;padding:18px 22px;margin:24px 0}
+.demo svg{width:22px;height:22px;flex:0 0 auto;stroke:var(--acid-deep);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.demo p{margin:0;font-size:.98rem;color:var(--ink)}
+.demo b{color:var(--acid-deep)}
+
+/* thanks */
+.thanks p{max-width:64ch}
+.thanks .who{font-family:var(--display);font-weight:600;color:var(--acid);font-size:1.15rem;margin-top:30px;margin-bottom:6px}
+
+footer{padding:70px 0 90px;border-top:1px solid var(--line);text-align:center;background:var(--bg-soft)}
+footer .big{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.02em;max-width:20ch;margin:0 auto 20px;line-height:1.1;color:var(--navy)}
+footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-spacing:.14em}
+
+.js-anim .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js-anim .reveal.in{opacity:1;transform:none}
+
+@media print{
+  body{font-size:11pt}
+  nav,.scroll-hint,.hero-grid{display:none!important}
+  .hero{min-height:auto;padding:30px 0;background:#fff}
+  section{padding:30px 0;page-break-inside:avoid}
+  .project{page-break-inside:avoid}
+  .shot{box-shadow:none;page-break-inside:avoid}
+  .crest{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SAMUEL<b>.</b>BORRAS</div>
+  <ul>
+    <li><a href="#profil">ADN</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#alternance">Terrain</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#appli">Appli</a></li>
+    <li><a href="#bilan">Bilan</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#merci">Remerciements</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-layout">
+      <div class="hero-text">
+        <div class="tag mono">Portfolio Bachelor 3 · Marketing Digital · ESD 2025-2026</div>
+        <h1>Comprendre<br>les systèmes,<br><span class="pivot">parler aux gens.</span></h1>
+        <p class="sub">Du Bac général au marketing digital, et maintenant cap sur la Data &amp; l'IA. Un parcours non linéaire qui cherche toujours le même équilibre&nbsp;: la technique au service de la stratégie.</p>
+        <div class="meta">
+          <div><span>Profil</span>Marketing &amp; Data</div>
+          <div><span>Alternance</span>ES Blanquefort Basket</div>
+          <div><span>Cap</span>Mastère Data &amp; IA</div>
+        </div>
+      </div>
+      <div class="lockup">
+        <figure class="brand"><span class="tile tile-esd"><img src="images/esd-logo.png" alt="ESD Bordeaux"></span><figcaption>Formation · ESD</figcaption></figure>
+        <span class="cross">×</span>
+        <figure class="brand"><span class="tile tile-esb"><img src="images/esb-logo.png" alt="ES Blanquefort Basket-Ball"></span><figcaption>Alternance · ESB</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ Défiler</div>
+</header>
+
+<!-- 01 MON ADN -->
+<section id="profil">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M12 4.5A7.5 7.5 0 0 0 4.5 12M19.5 12a7.5 7.5 0 0 0-3.7-6.5M8 12a4 4 0 0 1 8 0v2M8 14.5c0 2 .4 3.6 1 5M16 14c0 3-.6 4.5-1.2 6M12 12v4c0 1.5.3 2.8.7 4"/></svg> 01 · MON ADN · CODE, TERRAIN, STRATÉGIE</span>
+    <div class="intro-card">
+      <p>21 ans, profil marketing digital à background technique (Bac général, spécialité NSI). Alternant en communication digitale à l'ES Blanquefort Basket depuis janvier 2026, où je pilote seul réseaux, site, événementiel et prospection sponsors. Une conviction&nbsp;: la technique au service de la stratégie. Cap&nbsp;: un Mastère Data &amp; IA pour devenir un profil hybride Marketing &amp; Data.</p>
+    </div>
+    <h2>Le marketing<br>n'était pas mon plan A.</h2>
+    <p class="lead">En terminale, j'avais la tête dans le code. NSI était ma matière préférée, l'informatique était ma voie. ParcourSup en a décidé autrement&nbsp;: porte fermée, réorientation forcée. Ce que je n'avais pas prévu, c'est que j'allais vraiment accrocher au marketing.</p>
+    <p>Depuis, j'avance étape par étape&nbsp;: une première année à l'ESARC pour poser les bases, deux ans à l'ESP pour explorer la communication et le marketing, et maintenant l'ESD en marketing digital, là où tout se connecte, parce que la tech et la stratégie, c'est exactement ce qui m'anime.</p>
+    <p>Mon background informatique, j'aurais pu le mettre de côté. Je ne l'ai pas fait. Et aujourd'hui c'est ce qui me différencie&nbsp;: <strong>je comprends comment les outils fonctionnent, pas juste comment les utiliser.</strong></p>
+    <p>Je joue au basket depuis 16 ans, dans le club où je fais mon alternance aujourd'hui, ce qui n'est pas un hasard. Le basket m'a appris à lire le jeu avant qu'il se passe, à anticiper, à faire confiance au collectif. Des réflexes que je retrouve dans mon approche du marketing.</p>
+    <p>En dehors du terrain, je suis un grand joueur de stratégie&nbsp;: tour par tour, JDR, RPG, des jeux qui demandent de la patience, de la planification et de comprendre des systèmes complexes avant d'agir. Et je lis beaucoup&nbsp;: manga, science-fiction, fantasy. Mon livre de chevet&nbsp;? <em>La Maison des Feuilles</em> de Mark Z. Danielewski, un roman délibérément déconstruit qui plonge le lecteur dans une confusion totale qu'on ne comprend vraiment qu'à la fin. J'aime les œuvres qui demandent un effort et récompensent l'attention.</p>
+    <p>Mes collègues diraient sans doute que je suis «&nbsp;efficient&nbsp;», et ils n'auraient pas tort&nbsp;: <strong>faire le minimum possible, mais le faire à fond.</strong> Ne pas disperser l'énergie, la concentrer là où ça compte vraiment. Appliquée au marketing digital, c'est une philosophie redoutable.</p>
+  </div>
+</section>
+
+<!-- 02 PARCOURS -->
+<section id="parcours">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.8"/><circle cx="12" cy="14" r="1.8"/><circle cx="19" cy="9" r="1.8"/><path d="M6.4 7.2 10.6 12.6M13.4 12.9 17.7 10.1"/></svg> 02 · UN FIL, PAS UNE LIGNE DROITE</span>
+    <h2>Un parcours non aligné,<br>mais assumé.</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="yr">JUSQU'EN 2022</div><div class="ti">Bac général · spécialité NSI</div><div class="de">Les fondations techniques. Le goût de comprendre comment les systèmes fonctionnent.</div></div>
+      <div class="tl-item"><div class="yr">2022-2023</div><div class="ti">ESARC · Communication traditionnelle</div><div class="de">Première année post-bac en communication traditionnelle, sans dimension digitale. Réorientation au bout d'un an, en quête d'un cadre plus structuré et plus proche du numérique.</div></div>
+      <div class="tl-item"><div class="yr">2023-2025</div><div class="ti">ESP · Communication &amp; Marketing</div><div class="de">Deux ans pour construire la culture marketing&nbsp;: étude de marché, comportement consommateur, stratégie de marque, positionnement. Premier pivot forcé (classe non ouverte) qui a redirigé vers plus ambitieux.</div></div>
+      <div class="tl-item"><div class="yr">2025-2026</div><div class="ti">ESD · Bachelor 3 Marketing Digital</div><div class="de">Le passage de la théorie à l'opérationnel. SEO, automatisation, création de site, production de contenus, analyse de performance.</div></div>
+      <div class="tl-item"><div class="yr">JANVIER 2026 → AUJOURD'HUI</div><div class="ti">Alternance · ES Blanquefort Basket</div><div class="de">Chargé de la communication digitale du club. Beaucoup d'autonomie, peu de moyens&nbsp;: le meilleur terrain d'apprentissage.</div></div>
+      <div class="tl-item"><div class="yr">DEMAIN</div><div class="ti">Mastère Data &amp; IA</div><div class="de">La dimension analytique qui manque encore. La suite logique du fil.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LE TERRAIN -->
+<section id="alternance">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M12 21c4-4.5 6-7.7 6-11a6 6 0 1 0-12 0c0 3.3 2 6.5 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg> 03 · LE TERRAIN · ES BLANQUEFORT BASKET</span>
+    <h2>ES Blanquefort<br>Basket-Ball</h2>
+    <p class="lead"><em>« De l'école de basket aux seniors, l'ESB fait vivre un basket convivial, formateur et ambitieux. Une place pour chaque joueur, à chaque âge, depuis plus de 50 ans. »</em></p>
+    <p>Club départemental implanté à Blanquefort (Gironde), structure associative à but non lucratif portée par des bénévoles passionnés. Depuis plus de 50 ans, l'ESB accueille tous les niveaux et tous les âges, de la première initiation aux équipes seniors en compétition.</p>
+    <p>Comme beaucoup de structures associatives, la communication digitale du club était peu structurée et son potentiel numérique largement sous-exploité. C'est dans ce contexte que j'ai rejoint l'ESB en <strong>janvier 2026</strong> avec une mission claire&nbsp;: <strong>structurer la présence digitale du club</strong>, avec une grande liberté d'action et des moyens limités.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">50+</div><div class="l">ans d'existence</div></div>
+      <div class="stat"><div class="n">166</div><div class="l">licenciés (saison 25-26)</div></div>
+      <div class="stat"><div class="n">292</div><div class="l">abonnés Instagram</div></div>
+      <div class="stat"><div class="n">440</div><div class="l">amis Facebook</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">alternant com' (moi)</div></div>
+    </div>
+
+    <p class="dim" style="margin-top:-22px">Un repère parlant&nbsp;: le club compte <strong>166 licenciés</strong>, mais touche déjà <strong>292 abonnés sur Instagram</strong> et <strong>440 sur Facebook</strong>. La communauté digitale dépasse la communauté licenciée&nbsp;: c'est tout l'enjeu (et l'impact) du travail sur les réseaux.</p>
+
+    <h3>Mon périmètre</h3>
+    <p>Seul en charge de la communication digitale, j'interviens sur l'ensemble des leviers, stratégiques, créatifs et techniques.</p>
+    <div class="missions">
+      <div class="mission"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11 15.8 7M8.2 13l7.6 4"/></svg></span><h3>Réseaux &amp; contenus</h3><p>Animation des comptes Facebook et Instagram&nbsp;: environ 40 publications sur le premier semestre (≈ 2 par semaine), affiches de match et de résultats, stories et formats vidéo.</p></div>
+      <div class="mission"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/><circle cx="6.3" cy="7" r=".7" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7" r=".7" fill="currentColor" stroke="none"/></svg></span><h3>Site internet</h3><p>Conception de l'architecture et de l'arborescence, définition des besoins, rédaction des contenus et SEO local. Production technique assistée par IA.</p></div>
+      <div class="mission"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7.5l8 6 8-6"/></svg></span><h3>Newsletter</h3><p>Rédaction et diffusion aux adhérents, familles et partenaires. Segmentation, contenus engageants, suivi de l'ouverture.</p></div>
+      <div class="mission"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15 9.2a4 4 0 1 0 0 5.6M7.8 11h5.4M7.8 13.2h5.4"/></svg></span><h3>Sponsors &amp; partenariats</h3><p>Stratégie de prospection des commerces locaux (terrain + LinkedIn) pour décrocher des partenaires pour la saison à venir.</p></div>
+      <div class="mission"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 9.5h16M8 3.5v4M16 3.5v4"/></svg></span><h3>Événementiel</h3><p>Communication des matchs et événements (tombola du club, sortie au match des JSA, levers de rideau)&nbsp;: affiches, diffusion, invitations, coordination le jour J.</p></div>
+      <div class="mission"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5l-3.5 3v-3h-1.5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><path d="M14.5 9.5h3a2 2 0 0 1 2 2v3.5"/></svg></span><h3>Communication interne</h3><p>Circulation de l'information entre équipes, dirigeants, entraîneurs et familles. Adapter le discours selon les interlocuteurs.</p></div>
+    </div>
+
+    <h3>Le terrain en images</h3>
+    <p class="dim">Un aperçu de la production réelle sur le semestre&nbsp;: réseaux sociaux, affiches d'événements et newsletter du club.</p>
+    <div class="shots shots-2">
+      <figure class="shot"><img src="images/facebook.jpg" alt="Page Facebook ES Blanquefort BBall" loading="lazy" decoding="async"><figcaption>Facebook · page du club animée au quotidien</figcaption></figure>
+      <figure class="shot"><img src="images/instagram.jpg" alt="Compte Instagram du club" loading="lazy" decoding="async"><figcaption>Instagram · ligne éditoriale &amp; communauté</figcaption></figure>
+    </div>
+    <div class="shots shots-2">
+      <figure class="shot"><img src="images/affiche-match.jpg" alt="Affiche de match U9F créée pour le club" loading="lazy" decoding="async"><figcaption>Affiche de match · création maison (intégration sponsor)</figcaption></figure>
+      <figure class="shot"><img src="images/newsletter.jpg" alt="Newsletter du club ES Blanquefort" loading="lazy" decoding="async"><figcaption>Newsletter · tombola, partenaires &amp; vie du club</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PROJETS -->
+<section id="projets">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M12 3 21 8 12 13 3 8z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg> 04 · TROIS PROJETS, TROIS PREUVES</span>
+    <h2>Ce que je sais faire.</h2>
+
+    <!-- PROJET 01 : SITE -->
+    <div class="project">
+      <div class="proj-head"><span class="pn">PROJET 01</span><h3 style="margin:0">Le site de l'ESB Basket</h3><span class="proj-status">Alternance · démo en ligne</span></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>Contexte</h4>
+        <p>À mon arrivée, le club ne disposait d'aucun site opérationnel, un manque de visibilité considérable alors que la première recherche d'un parent, d'un sponsor ou d'un futur adhérent passe par internet. Mission&nbsp;: concevoir un site complet, moderne et responsive, capable de centraliser toutes les informations du club.</p></div>
+      <figure class="shot"><img src="images/site-accueil.jpg" alt="Page d'accueil du site ES Blanquefort Basket" loading="lazy" decoding="async"><figcaption>Page d'accueil · site ES Blanquefort Basket-Ball</figcaption></figure>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Mon rôle</h4>
+        <p>J'ai porté la <strong>conception du projet</strong>&nbsp;: audit des besoins, identification des cibles (parents, adhérents, sponsors, grand public), définition de l'<strong>architecture et de l'arborescence</strong> (accueil, club, équipes, actualités, calendrier, boutique, contact), choix UX, stratégie de contenu et <strong>SEO local</strong>. La <strong>production technique du site s'est faite avec l'appui de l'IA</strong> (Claude, ChatGPT), en lien avec ma tutrice&nbsp;: une démarche qui m'a appris, concrètement, comment un marketeur peut aujourd'hui produire ce qui demandait hier un développeur, à condition de savoir cadrer le besoin et diriger l'outil.</p></div>
+      <div class="pull">«&nbsp;Savoir prompter, c'est déjà savoir penser.&nbsp;» <em>L'IA ne remplace pas la réflexion stratégique&nbsp;: elle la démultiplie, à condition de savoir exactement ce qu'on lui demande et pourquoi.</em></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.7 7.2 10.5 16M17.3 7.2 13.5 16"/></svg>Choix stratégiques</h4>
+        <p>Priorité au <strong>SEO local</strong> («&nbsp;basket Blanquefort&nbsp;», «&nbsp;club basketball Gironde&nbsp;») plutôt qu'à une stratégie de contenu large, plus adaptée à la zone de chalandise d'un club départemental. Outil pensé pour rester gérable en autonomie par le club après mon départ. Le recours à l'IA pour la production m'a permis de <strong>concentrer mon énergie là où elle compte</strong>&nbsp;: la stratégie, les contenus et l'expérience utilisateur, plutôt que la technique pure.</p></div>
+      <div class="proj-block seo"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>Référencement&nbsp;: SEO, GEO &amp; pilotage</h4>
+        <p>Mettre un site en ligne ne suffit pas&nbsp;: il faut le rendre trouvable. J'ai abordé le référencement comme un système à plusieurs couches, de la base technique jusqu'à la visibilité dans les réponses des IA génératives.</p>
+        <div class="layers">
+          <div class="layer"><span class="badge done">Fait</span><h5>SEO on-page &amp; technique</h5><ul><li>Balises title &amp; méta-descriptions par page</li><li>Structure des titres (H1, Hn), attributs alt des images</li><li>Vitesse de chargement et version mobile (responsive)</li></ul></div>
+          <div class="layer"><span class="badge done">Fait</span><h5>SEO local</h5><ul><li>Mots-clés géolocalisés («&nbsp;basket Blanquefort&nbsp;», «&nbsp;club basketball Gironde&nbsp;»)</li><li>Cohérence des informations du club (nom, adresse, contact)</li><li>Ancrage territorial adapté à la zone de chalandise</li></ul></div>
+          <div class="layer"><span class="badge prog">En place</span><h5>Pilotage&nbsp;: Google Search Console</h5><ul><li>Soumission du sitemap et suivi de l'indexation</li><li>Lecture des requêtes, impressions, CTR et position moyenne</li><li>Boucle d'amélioration continue à partir des données réelles</li></ul></div>
+          <div class="layer"><span class="badge next">Prochaine couche</span><h5>GEO&nbsp;: Generative Engine Optimization</h5><ul><li>Contenu structuré «&nbsp;question / réponse&nbsp;» et données structurées (JSON-LD)</li><li>Entité «&nbsp;club&nbsp;» claire et faits vérifiables, citables par l'IA</li><li>Objectif&nbsp;: apparaître dans ChatGPT, Perplexity, Gemini et Google AI Overviews</li></ul></div>
+        </div>
+        <p>C'est précisément cette dernière couche, le <strong>GEO</strong>, qui relie ce projet à mon cap Data &amp; IA&nbsp;: le référencement ne se joue plus seulement sur Google, mais sur la capacité d'un site à être lu, compris et cité par les intelligences artificielles.</p>
+        <p class="dim"><span class="edit">[NOTE LAURENCE : confirmer le statut réel. Google Search Console déjà connectée (propriété vérifiée + sitemap soumis) ? Google Business Profile du club créé ? Si GSC n'est pas encore branchée, on bascule son badge en « Prochaine étape ». Le GEO est volontairement présenté comme vision / prochaine couche, pas comme un résultat acquis : c'est défendable et valorisant à l'oral.]</span></p>
+      </div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3.2" height="6"/><rect x="11.4" y="7" width="3.2" height="10"/><rect x="16.8" y="13" width="3.2" height="4"/></svg>Le rendu</h4>
+        <p>Site en phase de finalisation pour un lancement avant la saison 2026-2027. Il comprend l'ensemble des pages prévues, une boutique en ligne et une optimisation SEO initiale. Pour la première fois de son histoire, l'ESB disposera d'une vitrine digitale professionnelle, accessible à tous et gérable en autonomie.</p>
+        <div class="demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg><p><b>Statut&nbsp;: version démo.</b> Le site est actuellement hébergé en démonstration sur GitHub, avec des contenus réels mais une <b>mise en production prévue début juin</b> (hébergement Hostinger, nom de domaine et activation de la boutique en ligne). Cette version démo permet déjà de naviguer dans l'arborescence complète et de juger le design&nbsp;; certaines briques (boutique, derniers contenus) seront ajoutées au déploiement final. <span class="edit">[F2 : coller l'URL de la démo GitHub du site]</span></p></div></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>Auto-critique</h4>
+        <p>J'aurais dû figer une charte graphique stricte plus tôt et multiplier les validations intermédiaires avec les dirigeants pour éviter les ajustements tardifs. Gérer les allers-retours avec des parties prenantes bénévoles est une compétence à part entière, apprise sur le tas. Mais ce projet a surtout confirmé une conviction&nbsp;: <em>l'IA change la donne du métier, et je veux la maîtriser plutôt que la subir</em>, c'est précisément ce qui m'oriente vers un Mastère Data &amp; IA.</p></div>
+    </div>
+
+    <!-- PROJET 02 : PROSPECTION -->
+    <div class="project" style="margin-top:80px">
+      <div class="proj-head"><span class="pn">PROJET 02</span><h3 style="margin:0">Prospection sponsors &amp; partenariats</h3><span class="proj-status">Alternance · en cours</span></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>Contexte</h4>
+        <p>Les cotisations ne suffisent pas à couvrir les dépenses du club (gymnase, équipements, déplacements, arbitrage). Le sponsoring local est un levier essentiel. Mission&nbsp;: identifier, prospecter et convaincre des partenaires locaux, avec un objectif chiffré, décrocher au minimum 3 sponsors pour la saison à venir.</p></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Mon rôle</h4>
+        <p>Définition de la cible (commerces de proximité de Blanquefort et alentours), construction de l'approche de prospection, <strong>prospection LinkedIn</strong> (messages personnalisés aux dirigeants, relances) et <strong>démarchage terrain</strong> appuyé par l'offre de partenariat formalisée par le club. C'est moi qui porte l'action commerciale&nbsp;: prise de contact, présentation orale des formules, gestion des objections et suivi des prospects.</p></div>
+      <div class="shots shots-2">
+        <figure class="shot"><img src="images/offres-partenaires.jpg" alt="Offres partenaires du club" loading="lazy" decoding="async"><figcaption>Les offres partenaires présentées en rendez-vous</figcaption></figure>
+        <figure class="shot"><img src="images/linkedin.jpg" alt="Profil LinkedIn de Samuel Borras" loading="lazy" decoding="async"><figcaption>LinkedIn · canal de prospection des décideurs</figcaption></figure>
+      </div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.7 7.2 10.5 16M17.3 7.2 13.5 16"/></svg>Choix stratégiques</h4>
+        <p>Cibler les petits commerces de proximité plutôt que de grandes entreprises&nbsp;: mêmes valeurs d'ancrage local, proposition de valeur naturellement alignée. Combinaison LinkedIn (toucher les décideurs) + terrain (créer le lien humain). Plusieurs niveaux de partenariat pour s'adapter à toutes les capacités financières.</p></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3.2" height="6"/><rect x="11.4" y="7" width="3.2" height="10"/><rect x="16.8" y="13" width="3.2" height="4"/></svg>Le rendu attendu</h4>
+        <p>Campagne en cours jusqu'en juin 2026, avec plusieurs contacts avancés dans le pipeline. Au-delà du chiffre, ce projet livre au club un dispositif réutilisable (offre formalisée, liste de prospects qualifiés, suivi des contacts) et initie une dynamique nouvelle&nbsp;: se tourner vers l'extérieur et construire des relations durables avec l'écosystème local.</p></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>Auto-critique</h4>
+        <p>Le projet le plus exigeant humainement&nbsp;: aller demander un partenariat financier, c'est sortir de sa zone de confort quand on est plus à l'aise dans la stratégie que dans la vente directe. Avec le recul, j'aurais lancé la démarche plus tôt dans la saison&nbsp;: une partie des décideurs ont déjà arbitré leur budget annuel quand on les sollicite au printemps. Mais c'est une vraie compétence acquise&nbsp;: vendre une idée, créer la confiance vite, encaisser les refus sans se décourager.</p></div>
+    </div>
+
+    <!-- PROJET 03 : DIGITAL EVENT -->
+    <div class="project" style="margin-top:80px">
+      <div class="proj-head"><span class="pn">PROJET 03</span><h3 style="margin:0">Digital Event · Escape game A.R.I.A</h3><span class="proj-status">École · livré</span></div>
+      <div class="feature">
+        <figure class="shot"><img src="images/aria-affiche.jpg" alt="Affiche du projet A.R.I.A DEEPSCAN" loading="lazy" decoding="async"><figcaption>Affiche officielle · Projet A.R.I.A</figcaption></figure>
+        <div>
+          <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>Contexte</h4>
+            <p>Dans le cadre du cours Digital Event à l'ESD, notre groupe a conçu et organisé de A à Z un escape game immersif sur l'IA et la cybersécurité. Scénario&nbsp;: A.R.I.A, une intelligence artificielle présentée comme révolutionnaire, prend le contrôle de la salle lors d'une démonstration. Les joueurs ont quelques minutes pour s'infiltrer dans son réseau, faire des choix moraux sous pression et la rebooter avant la fin du timer.</p></div>
+          <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Mon rôle</h4>
+            <p>Contribution au scénario, réflexion des énigmes et mini-jeux, apport d'éléments de décoration pour rendre la salle plus immersive, et installation de la régie (écrans, lumières, son, timer).</p></div>
+        </div>
+      </div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.7 7.2 10.5 16M17.3 7.2 13.5 16"/></svg>Choix créatifs</h4>
+        <p>Parti pris fort&nbsp;: intégrer de vrais <strong>dilemmes moraux</strong> (dilemme du tramway, expérience de Milgram) au cœur du gameplay, avec conséquences visibles à l'écran. Décor familier pour rendre la rupture plus saisissante. Deux équipes parallèles pour créer une tension dramatique naturelle.</p></div>
+      <div class="shots shots-2">
+        <figure class="shot"><img src="images/aria-regie.jpg" alt="Régie de l'escape game A.R.I.A" loading="lazy" decoding="async"><figcaption>La régie · écrans, énigmes &amp; pilotage du jeu</figcaption></figure>
+        <figure class="shot"><img src="images/aria-interface.jpg" alt="Interface du réseau neuronal d'A.R.I.A" loading="lazy" decoding="async"><figcaption>L'interface joueur · réseau neuronal de l'IA</figcaption></figure>
+      </div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3.2" height="6"/><rect x="11.4" y="7" width="3.2" height="10"/><rect x="16.8" y="13" width="3.2" height="4"/></svg>Le rendu</h4>
+        <div class="stats" style="margin:14px 0">
+          <div class="stat"><div class="n">~30</div><div class="l">participants</div></div>
+          <div class="stat"><div class="n">6</div><div class="l">groupes de 5</div></div>
+          <div class="stat"><div class="n">3h</div><div class="l">de session</div></div>
+        </div>
+        <p>Fort engagement des joueurs, vrais débats autour des dilemmes moraux, ambiance immersive saluée pour son réalisme.</p></div>
+      <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>Auto-critique</h4>
+        <p>Le projet m'a confirmé l'importance d'être proactif et force de proposition dans un groupe. Ambition technique parfois trop élevée (Arduino, interface Python) que nous avons dû simplifier&nbsp;: un meilleur cadrage des contraintes en amont aurait abouti à une expérience encore plus aboutie.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04B APPLI DU CLUB -->
+<section id="appli">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg> 04B · LE PROJET QUI RELIE TOUT · L'APPLI DU CLUB</span>
+    <h2>Une fin d'alternance<br>qui ouvre un projet.</h2>
+    <p class="lead">Au fil de l'année, un constat s'est imposé&nbsp;: le site répond à la vitrine, mais pas à la vie quotidienne du club. C'est de ce manque, et des retours des licenciés, qu'est née l'idée d'une application dédiée.</p>
+
+    <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>D'où vient le projet</h4>
+      <p>Le club utilisait <strong>Sporizy</strong>, une application tierce dont l'usage ne donnait pas satisfaction&nbsp;: trop rigide, mal adaptée aux besoins réels des licenciés et des coachs. Plutôt que de subir un outil, l'ESB a fait le choix de <strong>construire le sien</strong>, pensé pour compléter le site sans l'alourdir&nbsp;: le site reste la vitrine publique et légère, l'appli devient l'outil interne du quotidien.</p>
+    </div>
+    <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M8 13h8M8 15.5h5"/></svg>Ce qu'elle centralise</h4>
+      <p>Convocations, présences, programme du week-end, photos, newsletter, gestion des <strong>essais et des réinscriptions</strong>, et la <strong>visibilité des sponsors et le dossier partenaires</strong>. L'appli s'organise en espaces distincts selon les profils&nbsp;: licenciés, coachs, direction technique, bureau, communication et partenaires.</p>
+    </div>
+    <div class="proj-block"><h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Mon implication</h4>
+      <p>Ce projet est <strong>piloté par le Comité Directeur</strong>, qui en assure la conception et le développement. Je m'y implique sur la phase de <strong>bêta-test</strong>&nbsp;: collecte et synthèse des retours des licenciés, test des parcours utilisateurs, et surtout le <strong>lien avec l'espace partenaires</strong>, dans le prolongement direct de ma mission sponsoring. C'est précisément là que je veux <strong>continuer à m'engager à la rentrée</strong>.</p>
+    </div>
+    <div class="demo"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><p><b>Statut&nbsp;: bêta-test en cours.</b> L'appli est en phase de test sur des <b>données fictives</b>, hébergée en démonstration sur GitHub comme le site. Elle est réservée aux licenciés&nbsp;; elle est donc illustrée ici par des captures d'écran plutôt que par un lien public.</p></div>
+    <div class="ph"><b>CAPTURES À INSÉRER : appli club (bêta)</b>2 à 3 vues : accueil, gestion des essais / réinscriptions, espace partenaires.</div>
+    <p class="dim"><span class="edit">[F2 : captures de l'appli (données fictives) fournies par Laurence. Ne pas mettre de lien vers l'appli licenciés.]</span></p>
+
+    <div class="pull">Le concentré de tout ce que l'année m'a appris&nbsp;: <em>ce qui manquait au site, ce que disaient les licenciés, et ce que l'IA permet aujourd'hui de construire vite.</em></div>
+    <p>C'est ce qui relie tout&nbsp;: la technique (mon background NSI), le terrain (mon alternance), la relation sponsors (ma prospection) et la donnée (mon cap Mastère). Une fin d'alternance qui ne se referme pas&nbsp;: elle ouvre, naturellement, sur le projet suivant. <span class="edit">[NOTE LAURENCE : c'est LE sujet « Vision/Projection » du Grand Oral de septembre. D'ici là, Samuel doit avoir réellement mis les mains dans la bêta pour en parler avec précision face au jury.]</span></p>
+  </div>
+</section>
+
+<!-- 05 BILAN -->
+<section id="bilan">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M4 19h16M5 15l4-4 3 3 6-7"/><path d="M18 7h2v2"/></svg> 05 · CE QUE J'AI APPRIS, ET OÙ JE VAIS</span>
+    <h2>Ce que ces 3 ans<br>m'ont appris.</h2>
+
+    <h3>L'ESP&nbsp;: les fondations</h3>
+    <p>C'est à l'ESP que j'ai construit ma culture marketing&nbsp;: étude de marché, comportement consommateur, stratégie de marque, positionnement. Des bases qui restent valables quel que soit le canal. Et un premier pivot forcé qui m'a appris à me repositionner et à viser plus haut.</p>
+
+    <h3>L'ESD&nbsp;: passer à l'opérationnel</h3>
+    <p>Là où l'ESP m'a appris à penser, l'ESD m'a appris à exécuter. Le format alternance a été déterminant&nbsp;: apprendre le mardi, appliquer le lendemain en entreprise. On comprend vite ce qui fonctionne, ce qui est théorique, et ce que les outils font vraiment une fois entre les mains. <strong>J'apprends mieux par le faire que par l'écoute.</strong></p>
+
+    <h3>Ce que j'ai appris sur moi</h3>
+    <p>Je suis plus efficace avec une vision claire de l'objectif&nbsp;: stratégique avant d'être exécutant. Je fonctionne bien en autonomie, mais l'autonomie sans feedback atteint ses limites, et j'ai appris à aller le chercher activement. Et je suis résilient&nbsp;: les obstacles (la classe qui n'ouvre pas, l'alternance qui tarde) ne m'ont pas arrêté, ils m'ont redirigé, souvent vers mieux.</p>
+    <div class="pull"><em>Je ne veux pas être un exécutant. Je veux comprendre, analyser, décider.</em></div>
+
+    <h3>La suite&nbsp;: mon projet professionnel</h3>
+    <p>Le site, l'appli, la prospection&nbsp;: à chaque fois, c'est l'IA et la donnée qui ont changé ma façon de produire et de décider. C'est ce constat qui dessine la suite.</p>
+    <p><strong>Étape 1 : un Mastère Data &amp; IA.</strong> Pas un changement de cap, la suite logique&nbsp;: de la communication au marketing, du marketing au digital, et maintenant du digital vers la data. Ce que je viens y chercher, c'est la rigueur analytique qui me manque encore&nbsp;: lire un jeu de données, modéliser des comportements, transformer des chiffres en décisions marketing actionnables.</p>
+    <p><strong>Étape 2 : devenir un profil Marketing, Data &amp; IA.</strong> Un pont entre la créativité marketing, la rigueur analytique et la maîtrise de l'IA. Des postes comme Marketing Analyst, Growth Manager ou Data-Driven Marketing Manager. Ce profil hybride est encore rare&nbsp;: la plupart des marketeurs ne parlent pas la langue de la data, et inversement. Mon objectif est d'aller plus loin que l'usage superficiel que j'ai aujourd'hui de l'IA (rédaction, idéation) vers des usages avancés&nbsp;: modélisation prédictive, scoring de leads, personnalisation dynamique des contenus. Maîtriser l'IA comme un levier stratégique, pas comme une simple boîte noire&nbsp;: c'est ce que je veux incarner.</p>
+    <p><strong>Étape 3 : un environnement qui me fait grandir.</strong> Après une année en autonomie totale, je vise pour ma première expérience post-Mastère une <strong>équipe marketing et/ou data structurée</strong>&nbsp;: non par fuite de l'autonomie, mais pour être challengé, observer des profils expérimentés et monter en compétences plus vite grâce au collectif. Taille humaine, scale-up ou grand groupe&nbsp;: le secteur m'importe moins que la qualité de l'environnement d'apprentissage.</p>
+    <p class="lead" style="margin-top:30px">Je suis convaincu que l'IA ne remplacera pas les marketeurs&nbsp;: elle remplacera ceux qui n'auront pas su s'en emparer. Mon objectif&nbsp;: être de ceux qui la maîtrisent, la questionnent et l'orientent au service de vraies stratégies humaines.</p>
+  </div>
+</section>
+
+<!-- 06 CV -->
+<section id="cv">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15h6M9.5 9h3"/></svg> 06 · SAMUEL BORRAS EN BREF</span>
+    <h2>Le CV.</h2>
+    <p class="lead">L'essentiel en un coup d'œil&nbsp;: formation, compétences, outils et contact.</p>
+
+    <div class="cv">
+      <div class="cv-block">
+        <h4>Formation</h4>
+        <div class="cv-line"><span class="k">Bachelor 3 Marketing Digital · ESD</span><span class="v">2025-2026</span></div>
+        <div class="cv-line"><span class="k">Communication &amp; Marketing · ESP</span><span class="v">2023-2025</span></div>
+        <div class="cv-line"><span class="k">Communication traditionnelle · ESARC</span><span class="v">2022-2023</span></div>
+        <div class="cv-line"><span class="k">Bac général · spécialité NSI</span><span class="v">2022</span></div>
+
+        <h4 style="margin-top:36px">Expérience</h4>
+        <div class="cv-line"><span class="k">Alternant Communication digitale · ESB Basket</span><span class="v">janv. 2026-auj.</span></div>
+
+        <h4 style="margin-top:36px">Contact</h4>
+        <div class="cv-line"><span class="k">Email</span><span class="v" style="white-space:normal"><a href="mailto:samuelborras7@gmail.com">samuelborras7@gmail.com</a></span></div>
+        <div class="cv-line"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/samuel-borras/">/in/samuel-borras</a></span></div>
+        <div class="cv-line"><span class="k">Localisation</span><span class="v">Blanquefort (33)</span></div>
+
+        <h4 style="margin-top:36px">Liens &amp; ressources</h4>
+        <div class="cv-line"><span class="k">Site du club · démo GitHub</span><span class="v"><span class="edit">[F2 : url]</span></span></div>
+        <div class="cv-line"><span class="k">Site en production (Hostinger)</span><span class="v">début juin 2026</span></div>
+        <div class="cv-line"><span class="k">Fiche Google Business du club</span><span class="v"><span class="edit">[à venir]</span></span></div>
+        <div class="cv-line"><span class="k">Appli club (bêta, licenciés)</span><span class="v">captures dispo.</span></div>
+      </div>
+
+      <div class="cv-block">
+        <h4>Compétences</h4>
+        <div class="skillbar"><div class="top"><span>Stratégie marketing</span><span class="pct">80%</span></div><div class="track"><div class="fill" style="width:80%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Réseaux sociaux &amp; community</span><span class="pct">85%</span></div><div class="track"><div class="fill" style="width:85%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>SEO &amp; contenus</span><span class="pct">75%</span></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Conception web / prod. assistée IA</span><span class="pct">70%</span></div><div class="track"><div class="fill" style="width:70%"></div></div></div>
+        <div class="skillbar"><div class="top"><span>Culture data / IA</span><span class="pct">55%</span></div><div class="track"><div class="fill" style="width:55%"></div></div></div>
+
+        <h4 style="margin-top:36px">Outils</h4>
+        <p class="dim">Claude · ChatGPT · Canva · Brevo · PhantomBuster · LemList · Gamma · Suite Adobe</p>
+
+        <h4 style="margin-top:30px">Langues</h4>
+        <div class="cv-line"><span class="k">Français</span><span class="v">Natif</span></div>
+        <div class="cv-line"><span class="k">Anglais</span><span class="v">B2 / C1</span></div>
+        <div class="cv-line"><span class="k">Espagnol</span><span class="v">B2</span></div>
+
+        <h4 style="margin-top:30px">Centres d'intérêt</h4>
+        <p class="dim">Basket (16 ans de pratique) · Jeux vidéo de stratégie / RPG · Lecture (manga, SF, fantasy)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 MERCI -->
+<section id="merci" class="thanks">
+  <div class="wrap reveal">
+    <span class="sec-num"><svg class="sico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7-2.5c0 4.9-7 9.3-7 9.3z"/></svg> 07 · REMERCIEMENTS</span>
+    <h2>Merci.</h2>
+    <p>Ce portfolio est le reflet d'une année dense, exigeante et profondément formatrice. Il n'aurait pas été possible sans celles et ceux qui y ont contribué.</p>
+
+    <div class="who">Audrey, ma tutrice</div>
+    <p>Merci de m'avoir accompagné toute l'année avec bienveillance et disponibilité, et de m'avoir laissé prendre des initiatives, construire à ma manière et apprendre de mes erreurs. Cette liberté d'action et cette responsabilité sont les meilleures choses qu'on puisse offrir à un alternant.</p>
+
+    <div class="who">Le Comité Directeur de l'ESB</div>
+    <p>Merci pour la confiance accordée dès le premier jour. Confier l'ensemble de la communication digitale d'un club à un alternant, c'est un pari, et il a été fait sans hésiter. Cette responsabilité m'a poussé à me dépasser et à livrer un travail dont je suis fier.</p>
+
+    <div class="who">L'équipe pédagogique de l'ESD</div>
+    <p>Merci pour la qualité de l'encadrement et pour une pédagogie axée sur le concret qui a rendu l'apprentissage immédiatement applicable. Les projets menés cette année m'ont autant appris sur le métier que sur moi-même.</p>
+
+    <div class="who">Mes camarades de promo</div>
+    <p>Merci pour les échanges, les projets partagés et les moments qui ont fait de cette année bien plus qu'une formation.</p>
+
+    <div class="who">Ma famille</div>
+    <p>Merci du fond du cœur pour le soutien constant. Les périodes de doute sont plus faciles à traverser quand on sait qu'on a des gens qui croient en soi.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Ce portfolio est une étape, pas une fin.</div>
+    <div class="sig">SAMUEL BORRAS · PORTFOLIO BACHELOR 3 · ESD 2025-2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  try{
+    if(!('IntersectionObserver' in window)) return;       // old/unsupported: content stays visible
+    document.documentElement.classList.add('js-anim');     // opt-in to hidden->reveal only when JS runs
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    // safety net: if anything is still hidden after 2.5s, force-show it
+    setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in');});},2500);
+  }catch(e){ /* never let JS hide content */ }
+})();
+</script>
+</body>
+</html>
