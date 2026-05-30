@@ -174,6 +174,19 @@ strong{font-weight:600;color:var(--ink)}
 .iternote{font-size:.95rem;color:var(--ink-dim)}
 .arrowrow{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--acid-deep);margin:6px 0 2px}
 
+.seek{display:none}
+body[data-mode="candidature"] .seek{display:block}
+.seekbar{margin:22px 0 4px;border:1px solid var(--acid);background:linear-gradient(135deg,#EAFBF9,#FFFFFF);border-radius:12px;padding:20px 26px;box-shadow:0 16px 38px -28px rgba(12,138,130,.5)}
+.seekbar .st{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--acid-deep);border-radius:20px;padding:4px 12px;font-weight:600}
+.seekbar h3{margin:12px 0 6px;font-size:1.3rem}
+.seekbar p{margin:0;font-size:1rem;color:var(--ink-dim);max-width:none}
+.seekbar .cta{display:inline-flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.seekbar .cta a{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;padding:9px 16px;border-radius:24px;text-decoration:none;font-weight:600;transition:all .2s}
+.seekbar .cta a.primary{background:var(--acid-deep);color:#fff}
+.seekbar .cta a.primary:hover{background:var(--acid)}
+.seekbar .cta a.ghost{border:1px solid var(--acid);color:var(--acid-deep)}
+.seekbar .cta a.ghost:hover{background:var(--bg-soft)}
+
 /* thanks */
 .thanks p{max-width:64ch}
 .thanks .who{font-family:var(--display);font-weight:600;color:var(--acid);font-size:1.15rem;margin-top:30px;margin-bottom:6px}
@@ -198,6 +211,14 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
 }
 </style>
 </head>
+<!-- ============================================================
+     MODE CANDIDATURE :
+     - Par defaut le portfolio est NEUTRE (bilan d'annee).
+     - Pour activer le bandeau "Recherche alternance" (envoi a une
+       entreprise / usage CV), remplacer <body> par :
+           <body data-mode="candidature">
+     - Pour revenir en neutre : remettre simplement <body>
+     ============================================================ -->
 <body>
 
 <nav>
@@ -238,6 +259,21 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
   </div>
   <div class="scroll-hint">↓ Défiler</div>
 </header>
+
+<!-- BANDEAU CANDIDATURE (mode candidature uniquement) -->
+<section class="seek" style="padding:46px 0;border-top:none">
+  <div class="wrap">
+    <div class="seekbar">
+      <span class="st"><svg style="width:13px;height:13px;stroke:#fff;stroke-width:2;fill:none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l4 4"/></svg> Recherche alternance · rentrée 2026</span>
+      <h3>En recherche d'une alternance Mastère Data &amp; IA</h3>
+      <p>Profil Marketing &amp; Data à background technique (NSI), un an d'alternance en communication digitale en autonomie complète. Je recherche une entreprise pour préparer un Mastère Data &amp; IA en alternance dès la rentrée. Disponible pour un entretien.</p>
+      <div class="cta">
+        <a class="primary" href="mailto:samuelborras7@gmail.com">Me contacter</a>
+        <a class="ghost" href="https://www.linkedin.com/in/samuel-borras/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- 01 MON ADN -->
 <section id="profil">
@@ -469,9 +505,9 @@ footer .sig{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-
 
     <h3>La suite&nbsp;: mon projet professionnel</h3>
     <p>Le site, l'appli, la prospection&nbsp;: à chaque fois, c'est l'IA et la donnée qui ont changé ma façon de produire et de décider. C'est ce constat qui dessine la suite.</p>
-    <p><strong>Étape 1 : un Mastère Data &amp; IA.</strong> Pas un changement de cap, la suite logique&nbsp;: de la communication au marketing, du marketing au digital, et maintenant du digital vers la data. Ce que je viens y chercher, c'est la rigueur analytique qui me manque encore&nbsp;: lire un jeu de données, modéliser des comportements, transformer des chiffres en décisions marketing actionnables.</p>
+    <p><strong>Étape 1 : un Mastère Data &amp; IA, en alternance.</strong> Pas un changement de cap, la suite logique&nbsp;: de la communication au marketing, du marketing au digital, et maintenant du digital vers la data. Je prépare la rentrée prochaine et recherche une <strong>entreprise pour m'accueillir en alternance</strong> sur ce Mastère. Ce que je viens y chercher, c'est la rigueur analytique qui me manque encore&nbsp;: lire un jeu de données, modéliser des comportements, transformer des chiffres en décisions marketing actionnables.</p>
     <p><strong>Étape 2 : devenir un profil Marketing, Data &amp; IA.</strong> Un pont entre la créativité marketing, la rigueur analytique et la maîtrise de l'IA. Des postes comme Marketing Analyst, Growth Manager ou Data-Driven Marketing Manager. Ce profil hybride est encore rare&nbsp;: la plupart des marketeurs ne parlent pas la langue de la data, et inversement. Mon objectif est d'aller plus loin que l'usage superficiel que j'ai aujourd'hui de l'IA (rédaction, idéation) vers des usages avancés&nbsp;: modélisation prédictive, scoring de leads, personnalisation dynamique des contenus. Maîtriser l'IA comme un levier stratégique, pas comme une simple boîte noire&nbsp;: c'est ce que je veux incarner.</p>
-    <p><strong>Étape 3 : un environnement qui me fait grandir.</strong> Après une année en autonomie totale, je vise pour ma première expérience post-Mastère une <strong>équipe marketing et/ou data structurée</strong>&nbsp;: non par fuite de l'autonomie, mais pour être challengé, observer des profils expérimentés et monter en compétences plus vite grâce au collectif. Taille humaine, scale-up ou grand groupe&nbsp;: le secteur m'importe moins que la qualité de l'environnement d'apprentissage.</p>
+    <p><strong>Étape 3 : un environnement qui me fait grandir.</strong> Après une année en autonomie totale, je recherche pour cette alternance une <strong>équipe marketing et/ou data structurée</strong>&nbsp;: non par fuite de l'autonomie, mais pour être challengé, observer des profils expérimentés et monter en compétences plus vite grâce au collectif. Taille humaine, scale-up ou grand groupe&nbsp;: le secteur m'importe moins que la qualité de l'environnement d'apprentissage.</p>
     <p class="lead" style="margin-top:30px">Je suis convaincu que l'IA ne remplacera pas les marketeurs&nbsp;: elle remplacera ceux qui n'auront pas su s'en emparer. Mon objectif&nbsp;: être de ceux qui la maîtrisent, la questionnent et l'orientent au service de vraies stratégies humaines.</p>
   </div>
 </section>
